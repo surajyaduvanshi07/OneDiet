@@ -1,7 +1,7 @@
 
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/favorites";
+const API_URL = "/api/favorites";
 
 // Get logged-in user's favorites
 export const getFavorites = async () => {

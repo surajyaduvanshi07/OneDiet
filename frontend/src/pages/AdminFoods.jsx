@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 
 function AdminFoods() {
-    const API = "http://localhost:5000/api";
+    const API = "/api";
     const token = localStorage.getItem("token");
 
     const headers = {

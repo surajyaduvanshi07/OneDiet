@@ -19,7 +19,7 @@ import {
 function AdminDashboard() {
   const navigate = useNavigate();
 
-  const API = "http://localhost:5000/api";
+  const API = "/api";
 
   const [stats, setStats] = useState({
     totalOrders: 0,

@@ -46,7 +46,7 @@ function Profile() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/auth/profile",
+          "/api/auth/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -104,7 +104,7 @@ function Profile() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/profile",
+        "/api/auth/profile",
         {
           method: "PUT",
           headers: {
@@ -148,7 +148,7 @@ function Profile() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/change-password",
+        "/api/auth/change-password",
         {
           method: "PUT",
           headers: {

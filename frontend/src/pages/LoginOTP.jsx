@@ -26,7 +26,7 @@ function LoginOTP() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/auth/verify-login-otp",
+                "/api/auth/verify-login-otp",
                 {
                     method: "POST",
                     headers: {
