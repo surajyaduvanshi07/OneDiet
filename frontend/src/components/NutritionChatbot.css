@@ -1,0 +1,377 @@
+
+.nutrition-chatbot {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+/* Floating Button */
+.nutrition-chat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 21px;
+  border: none;
+  border-radius: 50px;
+  background: #16a34a;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 22px rgba(22, 163, 74, 0.3);
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.nutrition-chat-toggle:hover {
+  background: #15803d;
+  transform: translateY(-3px);
+}
+
+/* Chat Window */
+.nutrition-chat-window {
+  width: 370px;
+  height: 530px;
+  max-height: calc(100vh - 50px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.16);
+}
+
+/* Header */
+.nutrition-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px;
+  background: #16a34a;
+  color: white;
+}
+
+.nutrition-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.nutrition-bot-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.nutrition-chat-brand h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.nutrition-chat-brand p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.nutrition-chat-brand p span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bbf7d0;
+}
+
+.nutrition-chat-header > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+/* Welcome */
+.nutrition-chat-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Messages */
+.nutrition-chat-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  overflow-y: auto;
+  padding: 18px 13px;
+  background: #f9fafb;
+}
+
+.nutrition-message {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 95%;
+}
+
+.bot-message {
+  align-self: flex-start;
+}
+
+.user-message {
+  align-self: flex-end;
+}
+
+.nutrition-message-icon {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.nutrition-message-icon.user-icon {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.nutrition-message-text table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 11px;
+  display: block;
+  overflow-x: auto;
+  white-space: normal;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nutrition-message-text th,
+.nutrition-message-text td {
+  border: 1px solid #dce5dc;
+  padding: 8px;
+  text-align: left;
+  min-width: 110px;
+  vertical-align: top;
+}
+
+.nutrition-message-text th {
+  background: #edf5ed;
+  font-weight: 700;
+}
+
+.user-message .nutrition-message-text {
+  background: #16a34a;
+  color: white;
+}
+
+/* Input */
+.nutrition-chat-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  border-top: 1px solid #e5e7eb;
+  background: white;
+}
+
+.nutrition-chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 25px;
+  outline: none;
+  font-size: 13px;
+}
+
+.nutrition-chat-input input:focus {
+  border-color: #16a34a;
+}
+
+.nutrition-chat-input button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #16a34a;
+  color: white;
+  cursor: pointer;
+}
+
+.nutrition-chat-input button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.nutrition-chat-footer {
+  padding: 8px;
+  background: white;
+  color: #9ca3af;
+  text-align: center;
+  font-size: 9px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .nutrition-chatbot {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .nutrition-chat-window {
+    width: calc(100vw - 24px);
+    height: min(530px, calc(100dvh - 24px));
+  }
+
+  .nutrition-chat-toggle {
+    padding: 13px 17px;
+    font-size: 13px;
+  }
+}
+/* Nutrition Meal Cards */
+
+.nutrition-meal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.nutrition-meal-card {
+  background: #f7faf7;
+  border: 1px solid #dce8dc;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.nutrition-meal-card h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+  color: #243b2a;
+}
+
+.nutrition-protein {
+  display: inline-block;
+  background: #e1f4e5;
+  color: #23743a;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.nutrition-meal-card p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+@media (max-width: 480px) {
+  .nutrition-meal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nutrition-meal-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.nutrition-meal-card-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nutrition-meal-section {
+  margin-top: 10px;
+}
+
+.nutrition-meal-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.nutrition-meal-section ul {
+  padding-left: 18px;
+  margin: 5px 0;
+}
+
+.nutrition-meal-section li,
+.nutrition-meal-section p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 480px) {
+  .nutrition-chatbot {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .nutrition-chat-window {
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 15px;
+  }
+
+  .nutrition-chat-messages {
+    padding: 14px 10px;
+    gap: 13px;
+  }
+
+  .nutrition-chat-header {
+    padding: 14px;
+  }
+
+  .nutrition-chat-input {
+    padding: 10px;
+  }
+
+  .nutrition-message {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .nutrition-message-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
