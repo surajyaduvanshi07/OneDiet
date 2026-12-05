@@ -11,6 +11,7 @@ const orderRoutes = require("./routes/orderRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const adminFoodRoutes = require("./routes/adminFoodRoutes");
 const nutritionChatRoutes = require("./routes/nutritionChatRoutes");
+
 const app = express();
 
 // Middleware
@@ -59,9 +60,14 @@ app.get("/api/db-test", async (req, res) => {
   }
 });
 
-// Server
-const PORT = process.env.PORT || 5000;
+// Local development server
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`OneDiet Backend running on port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`OneDiet Backend running on port ${PORT}`);
+  });
+}
+
+// Export Express app for Vercel
+module.exports = app;
